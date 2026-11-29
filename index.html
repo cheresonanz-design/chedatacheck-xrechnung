@@ -6,6 +6,7 @@
   <title>CheDataCheck — XRechnung und ZUGFeRD vor dem Import prüfen</title>
   <meta name="description" content="Technische Vorprüfung ausgewählter Rechnungsfelder und Summen im Browser." />
   <link rel="canonical" href="https://cheresonanz-design.github.io/chedatacheck-xrechnung/" />
+  <meta name="google-site-verification" content="sRrMzmC_QE9JYOepeuOLLnj48P_RmRlyFdjyiQNgf_s" />
   <link rel="stylesheet" href="assets/styles.css" />
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CheDataCheck XRechnung & ZUGFeRD Pre-Check", "applicationCategory": "BusinessApplication", "operatingSystem": "Web Browser (Client-Side)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://cheresonanz-design.github.io/chedatacheck-xrechnung/", "publisher": {"@type": "Organization", "name": "CheDataCheck by VeriTakt Collective"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Werden meine Rechnungsdaten auf einen Server hochgeladen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die gesamte XML- und ZUGFeRD-PDF-Prüfung läuft zu 100 % lokal in Ihrem Browser via JavaScript."}}, {"@type": "Question", "name": "Ab wann gilt die E-Rechnungspflicht 2027 in Deutschland?", "acceptedAnswer": {"@type": "Answer", "text": "Inländische Unternehmen müssen seit 01.01.2025 E-Rechnungen empfangen können. Für die Ausstellung gelten Übergangsregelungen und Ausnahmen. Die aktuelle Einordnung steht in den FAQ des Bundesfinanzministeriums."}}]}]</script>
 </head>
@@ -28,7 +29,7 @@
     </div>
   </header>
 
-  
+
   <section class="hero">
     <div class="container">
       <div class="privacy-pill" id="privacyPill">Rechnungsdatei wird für die Vorprüfung im Browser verarbeitet</div>
@@ -53,7 +54,7 @@
       <p>Die Vorprüfung erkennt unterstützte UBL- und CII-Rechnungsstrukturen. Sie prüft ausgewählte Angaben zu Beleg, Geschäftspartnern, Beträgen und Zahlung.</p>
       <p>Eine vollständige technische Konformitätsprüfung erfordert einen Validator für das passende Profil. Bei PDF-Dateien arbeitet CheDataCheck ausschließlich mit der erkannten XML.</p>
       <p class="muted">Prüfversion <span id="checkVersion"></span> · <a href="https://xeinkauf.de/xrechnung/">Offizieller XRechnung-Standard und Validator</a></p>
-      <div class="btn-row"><a class="btn btn-primary" href="#rechnungspruefung">Kostenlos im Browser prüfen</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="#rechnungspruefung">Kostenlos im Browser prüfen</a><a class="btn" href="demo-xrechnung/">Schritt-für-Schritt-Demo</a></div>
     </section>
     <div class="card no-print" id="rechnungspruefung">
       <div class="dropzone" id="dropzone">

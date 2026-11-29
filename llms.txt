@@ -2,6 +2,7 @@
 > Browser-based pre-check for selected fields and totals in supported invoice XML.
 
 - Validator: https://cheresonanz-design.github.io/chedatacheck-xrechnung/
+- Demo mit Beispieldatei: https://cheresonanz-design.github.io/chedatacheck-xrechnung/demo-xrechnung/
 - XRechnung 3.0 Guide: https://cheresonanz-design.github.io/chedatacheck-xrechnung/xrechnung-pruefen/
 - ZUGFeRD 2.3 Validator: https://cheresonanz-design.github.io/chedatacheck-xrechnung/zugferd-validator/
 - German 2027 E-Invoice Mandate: https://cheresonanz-design.github.io/chedatacheck-xrechnung/erechnung-pflicht-2027/

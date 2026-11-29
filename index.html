@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CheDataCheck — XRechnung &amp; ZUGFeRD Pre-Check (100 % lokal &amp; DSGVO-sicher)</title>
-  <meta name="description" content="Deterministische EN 16931 / XRechnung 3.0 / ZUGFeRD 2.3 Vorabpruefung im Browser ohne Datei-Upload." />
+  <title>CheDataCheck — XRechnung und ZUGFeRD vor dem Import prüfen</title>
+  <meta name="description" content="Technische Vorprüfung ausgewählter Rechnungsfelder und Summen im Browser." />
   <link rel="canonical" href="https://cheresonanz-design.github.io/chedatacheck-xrechnung/" />
   <link rel="stylesheet" href="assets/styles.css" />
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CheDataCheck XRechnung & ZUGFeRD Pre-Check", "applicationCategory": "BusinessApplication", "operatingSystem": "Web Browser (Client-Side)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://cheresonanz-design.github.io/chedatacheck-xrechnung/", "publisher": {"@type": "Organization", "name": "CheDataCheck by VeriTakt Collective"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Werden meine Rechnungsdaten auf einen Server hochgeladen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die gesamte XML- und ZUGFeRD-PDF-Prüfung läuft zu 100 % lokal in Ihrem Browser via JavaScript."}}, {"@type": "Question", "name": "Ab wann gilt die E-Rechnungspflicht 2027 in Deutschland?", "acceptedAnswer": {"@type": "Answer", "text": "Seit 01.01.2025 gilt die Empfangspflicht für alle B2B-Unternehmen. Ab 01.01.2027 müssen Unternehmen über 800.000 EUR Vorjahresumsatz E-Rechnungen aktiv versenden, ab 01.01.2028 alle B2B-Betriebe."}}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CheDataCheck XRechnung & ZUGFeRD Pre-Check", "applicationCategory": "BusinessApplication", "operatingSystem": "Web Browser (Client-Side)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://cheresonanz-design.github.io/chedatacheck-xrechnung/", "publisher": {"@type": "Organization", "name": "CheDataCheck by VeriTakt Collective"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Werden meine Rechnungsdaten auf einen Server hochgeladen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die gesamte XML- und ZUGFeRD-PDF-Prüfung läuft zu 100 % lokal in Ihrem Browser via JavaScript."}}, {"@type": "Question", "name": "Ab wann gilt die E-Rechnungspflicht 2027 in Deutschland?", "acceptedAnswer": {"@type": "Answer", "text": "Inländische Unternehmen müssen seit 01.01.2025 E-Rechnungen empfangen können. Für die Ausstellung gelten Übergangsregelungen und Ausnahmen. Die aktuelle Einordnung steht in den FAQ des Bundesfinanzministeriums."}}]}]</script>
 </head>
 <body>
   <header class="topbar no-print">
@@ -31,13 +31,12 @@
   
   <section class="hero">
     <div class="container">
-      <div class="privacy-pill" id="privacyPill">100 % Lokal im Browser · Kein Dokumenten-Upload auf Server</div>
+      <div class="privacy-pill" id="privacyPill">Rechnungsdatei wird für die Vorprüfung im Browser verarbeitet</div>
       <div class="hero-grid">
         <div>
-          <h1 id="heroTitle">XRechnung &amp; ZUGFeRD Pre-Check (EN 16931 / GoBD)</h1>
+          <h1 id="heroTitle">XRechnung und ZUGFeRD vor dem Import prüfen</h1>
           <p id="heroSub">
-            Prüfen Sie XML-Rechnungen und hybride ZUGFeRD-/Factur-X-PDFs in Sekunden direkt in Ihrem Browser —
-            ohne Server-Upload, 100 % DSGVO-datensparsam.
+            Prüfen Sie ausgewählte Rechnungsfelder und Summen. Bei unterstützten ZUGFeRD- und Factur-X-PDFs nutzt das Werkzeug die eingebettete XML-Datei.
           </p>
         </div>
         <div class="lang-toggle no-print" role="group" aria-label="Sprache wählen">
@@ -49,7 +48,14 @@
   </section>
 
   <main class="container">
-    <div class="card no-print">
+    <section class="card" aria-labelledby="pruefumfang">
+      <h2 id="pruefumfang">Prüfumfang</h2>
+      <p>Die Vorprüfung erkennt unterstützte UBL- und CII-Rechnungsstrukturen. Sie prüft ausgewählte Angaben zu Beleg, Geschäftspartnern, Beträgen und Zahlung.</p>
+      <p>Eine vollständige technische Konformitätsprüfung erfordert einen Validator für das passende Profil. Bei PDF-Dateien arbeitet CheDataCheck ausschließlich mit der erkannten XML.</p>
+      <p class="muted">Prüfversion <span id="checkVersion"></span> · <a href="https://xeinkauf.de/xrechnung/">Offizieller XRechnung-Standard und Validator</a></p>
+      <div class="btn-row"><a class="btn btn-primary" href="#rechnungspruefung">Kostenlos im Browser prüfen</a></div>
+    </section>
+    <div class="card no-print" id="rechnungspruefung">
       <div class="dropzone" id="dropzone">
         <input type="file" id="fileInput" accept=".xml,.pdf,text/xml,application/xml,application/pdf" class="hidden" />
         <strong id="dropTitle">XML- oder ZUGFeRD-PDF-Datei hier ablegen oder klicken zum Auswählen</strong>
@@ -57,13 +63,13 @@
       </div>
 
       <div class="btn-row">
-        <button type="button" class="btn" id="demoUblBtn">Demo: Gültige XRechnung (UBL)</button>
+        <button type="button" class="btn" id="demoUblBtn">Demo: XRechnung (UBL)</button>
         <button type="button" class="btn" id="demoKuBtn">Demo: § 19 UStG Kleinunternehmer</button>
         <button type="button" class="btn" id="demoCnBtn">Demo: Gutschrift (381 CreditNote)</button>
         <button type="button" class="btn" id="demoRcBtn">Demo: § 13b Reverse Charge (AE)</button>
         <button type="button" class="btn" id="demoEuBtn">Demo: EU B2B Steuerfrei (K)</button>
         <button type="button" class="btn" id="demoExportBtn">Demo: Drittland Export (G)</button>
-        <button type="button" class="btn" id="demoCiiBtn">Demo: Gültiges ZUGFeRD (CII)</button>
+        <button type="button" class="btn" id="demoCiiBtn">Demo: ZUGFeRD (CII)</button>
         <button type="button" class="btn" id="demoErrBtn">Demo: Fehlerhafte Rechnung</button>
       </div>
 
@@ -114,7 +120,7 @@
               <th>ID</th>
               <th>EN 16931 Feld</th>
               <th>Status</th>
-              <th>Ergebnis &amp; GoBD-Hinweis</th>
+              <th>Ergebnis und Hinweis</th>
             </tr>
           </thead>
           <tbody id="checksTableBody"></tbody>
@@ -153,7 +159,7 @@
 
   <footer class="footer no-print">
     <div class="container">
-      <p><strong>CheDataCheck</strong> — Deterministische EN 16931 / XRechnung 3.0 / ZUGFeRD 2.3 Vorabpruefung im Browser ohne Datei-Upload.</p>
+      <p><strong>CheDataCheck</strong> — Technische Vorprüfung ausgewählter Rechnungsfelder und Summen im Browser.</p>
       <p>Che Goncalves Menendez · CheDataCheck · by VeriTakt Collective (Stilles Dach · Angemeldetes Kleingewerbe in Bremen: ImportKlar, Softwarebereich) · Liegnitzstr. 53A, 28237 Bremen, Deutschland · Umsatzsteuerbefreit gemäß § 19 UStG (Kleinunternehmerregelung · Steuernummer beim Finanzamt Bremen nach Gewerbeanmeldung beantragt)</p>
       <p>
         <a href="legal/">Impressum &amp; DSGVO</a> ·

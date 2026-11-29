@@ -11,58 +11,58 @@
 
   const I18N = {
     de: {
-      heroTitle: "XRechnung & ZUGFeRD Pre-Check (EN 16931 / GoBD)",
+      heroTitle: "XRechnung und ZUGFeRD vor dem Import prüfen",
       heroSub:
-        "Prüfen Sie XML-Rechnungen und hybride ZUGFeRD-/Factur-X-PDFs in Sekunden direkt in Ihrem Browser — ohne Server-Upload, 100 % DSGVO-datensparsam.",
-      privacyPill: "100 % Lokal im Browser · Kein Dokumenten-Upload auf Server",
+        "Prüfen Sie ausgewählte Felder und Summen einer XML-Rechnung. Bei unterstützten ZUGFeRD- und Factur-X-PDFs nutzt das Werkzeug die eingebettete XML-Datei.",
+      privacyPill: "Rechnungsdatei wird für die Vorprüfung im Browser verarbeitet",
       dropTitle: "XML- oder ZUGFeRD-PDF-Datei hier ablegen oder klicken zum Auswählen",
       dropHint: "Unterstützt UBL 2.1 (XRechnung), UN/CEFACT CII (ZUGFeRD/Factur-X) sowie FlateDecode-PDFs.",
       runBtn: "Jetzt lokal prüfen",
       clearBtn: "Zurücksetzen",
-      demoUbl: "Demo: Gültige XRechnung (UBL)",
+      demoUbl: "Demo: XRechnung (UBL)",
       demoKu: "Demo: § 19 UStG Kleinunternehmer",
       demoCn: "Demo: Gutschrift (381 CreditNote)",
       demoRc: "Demo: § 13b Reverse Charge (AE)",
       demoEu: "Demo: EU B2B Steuerfrei (K)",
       demoExport: "Demo: Drittland Export (G)",
-      demoCii: "Demo: Gültiges ZUGFeRD (CII)",
+      demoCii: "Demo: ZUGFeRD (CII)",
       demoErr: "Demo: Fehlerhafte Rechnung",
-      passTitle: "Vorabprüfung bestanden — bereit für ERP / DATEV",
-      failTitle: "Kritische Fehler gefunden — vor Versand/Buchung korrigieren",
+      passTitle: "Keine Fehler im ausgeführten Prüfumfang",
+      failTitle: "Auffälligkeiten im ausgeführten Prüfumfang",
       copyMd: "Markdown-Protokoll kopieren",
       copiedMd: "Protokoll kopiert!",
       dlJson: "JSON-Audit laden",
       printPdf: "Als PDF drucken",
       emptyXmlError: "Bitte fügen Sie zuerst eine XML-Rechnung ein oder wählen Sie eine Datei aus.",
       pdfNoXmlError:
-        "In dieser PDF-Datei wurde keine eingebettete ZUGFeRD-/Factur-X-XML-Struktur gefunden (reines Bild-/Text-PDF ist ab 2027/2028 im B2B-Standard unzureichend).",
+        "Das Werkzeug hat keine eingebettete Rechnungs-XML erkannt. Wählen Sie die XML-Datei direkt aus, falls sie separat vorliegt.",
     },
     en: {
-      heroTitle: "XRechnung & ZUGFeRD Pre-Check (EN 16931 / GoBD)",
+      heroTitle: "XRechnung und ZUGFeRD vor dem Import prüfen",
       heroSub:
-        "Validate EN 16931 XML invoices and hybrid ZUGFeRD / Factur-X PDFs instantly inside your browser — zero server uploads, GDPR-safe.",
-      privacyPill: "100% Client-Side in Browser · Zero Server File Uploads",
+        "Run selected field and total checks on an invoice XML. For supported ZUGFeRD and Factur-X PDFs, the tool uses the embedded XML.",
+      privacyPill: "The browser processes the invoice file for this pre-check",
       dropTitle: "Drop an XML or ZUGFeRD PDF invoice here, or click to browse",
       dropHint: "Supports UBL 2.1 (XRechnung), UN/CEFACT CII (ZUGFeRD/Factur-X) and FlateDecode PDF streams.",
       runBtn: "Run Local Pre-Check",
       clearBtn: "Reset",
-      demoUbl: "Demo: Valid XRechnung (UBL)",
+      demoUbl: "Demo: XRechnung (UBL)",
       demoKu: "Demo: § 19 UStG Small Business",
       demoCn: "Demo: Credit Note (381 UBL)",
       demoRc: "Demo: § 13b Reverse Charge (AE)",
       demoEu: "Demo: EU B2B Intra-EU (K)",
       demoExport: "Demo: 3rd-Country Export (G)",
-      demoCii: "Demo: Valid ZUGFeRD (CII)",
+      demoCii: "Demo: ZUGFeRD (CII)",
       demoErr: "Demo: Invalid Invoice",
-      passTitle: "Pre-Check Passed — Ready for ERP / Accounting",
-      failTitle: "Critical Failures Detected — Fix Before Submission",
+      passTitle: "No failures in the checks performed",
+      failTitle: "Findings in the checks performed",
       copyMd: "Copy Markdown Report",
       copiedMd: "Copied!",
       dlJson: "Download JSON Audit",
       printPdf: "Print PDF Report",
       emptyXmlError: "Please paste an XML invoice or select an XML/PDF file first.",
       pdfNoXmlError:
-        "No embedded ZUGFeRD / Factur-X XML payload was found in this PDF file (plain visual PDFs do not satisfy the German B2B e-invoicing mandate).",
+        "The tool could not find embedded invoice XML. Select the XML file directly if you have it.",
     },
   };
 
@@ -214,6 +214,7 @@
 
   function init() {
     if (!el("xmlInput")) return;
+    if (el("checkVersion")) el("checkVersion").textContent = engine.VERSION;
 
     if (el("langDeBtn")) el("langDeBtn").addEventListener("click", () => applyLanguage("de"));
     if (el("langEnBtn")) el("langEnBtn").addEventListener("click", () => applyLanguage("en"));

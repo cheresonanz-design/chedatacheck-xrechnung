@@ -1,5 +1,5 @@
 # CheDataCheck (by VeriTakt Collective)
-> Client-side EN 16931 / XRechnung 3.0 / ZUGFeRD 2.3 pre-check tool (100 % local, zero server upload).
+> Browser-based pre-check for selected fields and totals in supported invoice XML.
 
 - Validator: https://cheresonanz-design.github.io/chedatacheck-xrechnung/
 - XRechnung 3.0 Guide: https://cheresonanz-design.github.io/chedatacheck-xrechnung/xrechnung-pruefen/

@@ -1,7 +1,7 @@
 /**
  * CheDataCheck (by VeriTakt Collective) — P4/B4 Client-Side Pre-Check Engine
  * Deterministic, zero-dependency EN 16931 / XRechnung 3.0 / ZUGFeRD 2.3 pre-flight validator.
- * Runs 100% locally in browser or Node.js (zero server uploads, DSGVO/GDPR-safe).
+ * Runs selected checks in the browser or Node.js.
  */
 
 (function (root, factory) {
@@ -569,11 +569,15 @@
     return "";
   }
 
+  const VERSION = "2026-11-29";
+
   function formatAuditReportJson(result, filename = "invoice.xml") {
     return JSON.stringify(
       {
         tool: "CheDataCheck XRechnung & ZUGFeRD Pre-Check",
         provider: "CheDataCheck by VeriTakt Collective",
+        check_version: VERSION,
+        check_scope: "selected_invoice_field_and_total_precheck",
         filename,
         checked_at: new Date().toISOString(),
         valid: result.valid,
@@ -591,7 +595,7 @@
   }
 
   function formatAuditReportMarkdown(result, filename = "invoice.xml") {
-    const statusLabel = result.valid ? "PASS (Vorabpruefung bestanden)" : "FAIL (Fehler gefunden)";
+    const statusLabel = result.valid ? "PASS (keine Fehler im ausgeführten Prüfumfang)" : "FAIL (Fehler gefunden)";
     const t = result.totals || {};
     const p = result.parties || {};
     const cur = t.currency || "EUR";
@@ -605,7 +609,7 @@
       `- **Aussteller / Empfaenger:** ${p.seller_name || "-"} (${p.seller_tax_id || "-"}) -> ${p.buyer_name || "-"}`,
       `- **Betraege (${cur}):** Netto ${t.net_amount !== null && t.net_amount !== undefined ? t.net_amount.toFixed(2) : "-"} · MwSt ${t.tax_amount !== null && t.tax_amount !== undefined ? t.tax_amount.toFixed(2) : "-"} · Brutto ${t.gross_amount !== null && t.gross_amount !== undefined ? t.gross_amount.toFixed(2) : "-"} · Positionen: ${t.line_count ?? 0}`,
       ``,
-      `## EN 16931 / GoBD Pruefpunkte`,
+      `## Ausgeführte technische Prüfpunkte`,
       ``,
       `| ID | Prueffeld | Status | Befund |`,
       `| :--- | :--- | :--- | :--- |`,
@@ -615,7 +619,7 @@
       lines.push(`| ${c.id} | ${c.field} | **${c.status}** | ${msg} |`);
     }
     lines.push(``);
-    lines.push(`*Geprueft 100 % lokal im Browser ohne Server-Upload via CheDataCheck (by VeriTakt Collective).*`);
+    lines.push(`*CheDataCheck ${VERSION} · Technische Vorprüfung ausgewählter Merkmale. Für eine vollständige technische Konformitätsprüfung ist ein zum Profil passender Validator erforderlich.*`);
     return lines.join("\n");
   }
 
@@ -1037,6 +1041,7 @@
   };
 
   return {
+    VERSION,
     validateXmlInvoice,
     validateIbanMod97,
     validateVatOrTaxId,
